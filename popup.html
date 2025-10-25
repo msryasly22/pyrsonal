@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyrsonal</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Pyrsonal</h1>
+      <p class="subtitle">Your Personal Browser Assistant</p>
+    </header>
+    
+    <main>
+      <section class="notes-section">
+        <h2>Quick Notes</h2>
+        <textarea id="notes" placeholder="Write your notes here..."></textarea>
+        <button id="saveNotes" class="btn btn-primary">Save Notes</button>
+      </section>
+      
+      <section class="info-section">
+        <h2>Current Page</h2>
+        <div id="pageInfo">
+          <p><strong>Title:</strong> <span id="pageTitle">Loading...</span></p>
+          <p><strong>URL:</strong> <span id="pageUrl">Loading...</span></p>
+        </div>
+        <button id="copyUrl" class="btn btn-secondary">Copy URL</button>
+      </section>
+      
+      <section class="stats-section">
+        <h2>Statistics</h2>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Pages Visited:</span>
+            <span id="pagesVisited" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Notes Saved:</span>
+            <span id="notesSaved" class="stat-value">0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <p class="version">Version 1.0.0</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
