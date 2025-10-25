@@ -2,8 +2,6 @@
 
 // Initialize extension on install
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('Pyrsonal extension installed');
-  
   // Initialize storage with default values
   chrome.storage.local.get(['stats'], (result) => {
     if (!result.stats) {

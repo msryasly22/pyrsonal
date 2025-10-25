@@ -74,13 +74,24 @@ copyUrlBtn.addEventListener('click', () => {
         copyUrlBtn.style.background = '';
         copyUrlBtn.style.color = '';
       }, 1500);
-    }).catch((err) => {
-      console.error('Failed to copy URL:', err);
+    }).catch(() => {
+      // Show error feedback to user
+      const originalText = copyUrlBtn.textContent;
+      copyUrlBtn.textContent = '✗ Failed';
+      copyUrlBtn.style.background = '#f44336';
+      copyUrlBtn.style.color = 'white';
+      
+      setTimeout(() => {
+        copyUrlBtn.textContent = originalText;
+        copyUrlBtn.style.background = '';
+        copyUrlBtn.style.color = '';
+      }, 1500);
     });
   }
 });
 
 // Auto-save notes as user types (debounced)
+// Note: Auto-save doesn't increment the notesSaved counter - only manual saves do
 let autoSaveTimeout;
 notesTextarea.addEventListener('input', () => {
   clearTimeout(autoSaveTimeout);

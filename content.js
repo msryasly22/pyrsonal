@@ -1,9 +1,6 @@
 // Content script for Pyrsonal extension
 // This script runs on all web pages
 
-// Log that the extension is active
-console.log('Pyrsonal extension is active on this page');
-
 // Listen for messages from the popup or background script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'getPageInfo') {
